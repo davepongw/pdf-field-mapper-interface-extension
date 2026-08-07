@@ -28,6 +28,7 @@ export function TemplateEditor({templatesTable, templateRecord, pdfField, mappin
   const [numPages, setNumPages] = useState(1);
   const [selectedId, setSelectedId] = useState(null);
   const [saveState, setSaveState] = useState('idle');
+  const [fieldQuery, setFieldQuery] = useState('');
 
   useEffect(() => {
     setMapping(parseMapping(templateRecord.getCellValue(mappingField)));
@@ -82,6 +83,11 @@ export function TemplateEditor({templatesTable, templateRecord, pdfField, mappin
 
   const selected = mapping.placements.find((p) => p.id === selectedId) || null;
   const pagePlacements = mapping.placements.filter((p) => p.page === page);
+
+  const q = fieldQuery.trim().toLowerCase();
+  const visibleFields = q
+    ? dataTable.fields.filter((f) => f.name.toLowerCase().includes(q))
+    : dataTable.fields;
 
   return (
     <div style={{display: 'flex', gap: 16, height: '100%', padding: 12, boxSizing: 'border-box'}}>
@@ -148,12 +154,59 @@ export function TemplateEditor({templatesTable, templateRecord, pdfField, mappin
         <p style={{margin: '0 0 8px', fontSize: 12, color: t.subtle}}>
           Click a field to drop it on page {page + 1}, then drag it into place.
         </p>
+        <div style={{position: 'relative', marginBottom: 10}}>
+          <input
+            type="text"
+            value={fieldQuery}
+            onChange={(e) => setFieldQuery(e.target.value)}
+            placeholder="Search fields…"
+            aria-label="Search fields"
+            style={{
+              font: 'inherit',
+              fontSize: 13,
+              width: '100%',
+              boxSizing: 'border-box',
+              padding: '6px 26px 6px 9px',
+              borderRadius: 6,
+              border: `1px solid ${t.border}`,
+              background: t.bg,
+              color: t.text,
+            }}
+          />
+          {fieldQuery && (
+            <button
+              type="button"
+              onClick={() => setFieldQuery('')}
+              aria-label="Clear search"
+              title="Clear"
+              style={{
+                position: 'absolute',
+                right: 6,
+                top: '50%',
+                transform: 'translateY(-50%)',
+                border: 'none',
+                background: 'transparent',
+                color: t.subtle,
+                cursor: 'pointer',
+                fontSize: 15,
+                lineHeight: 1,
+                padding: 2,
+              }}
+            >
+              ×
+            </button>
+          )}
+        </div>
         <div style={{display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 16}}>
-          {dataTable.fields.map((f) => (
-            <Button key={f.id} onClick={() => addField(f)}>
-              + {f.name}
-            </Button>
-          ))}
+          {visibleFields.length === 0 ? (
+            <span style={{fontSize: 12, color: t.subtle}}>No fields match “{fieldQuery}”.</span>
+          ) : (
+            visibleFields.map((f) => (
+              <Button key={f.id} onClick={() => addField(f)}>
+                + {f.name}
+              </Button>
+            ))
+          )}
         </div>
 
         {selected ? (

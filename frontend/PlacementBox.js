@@ -22,7 +22,11 @@ export function PlacementBox({placement, geometry, mode, label, selected, onSele
     if (onSelect) onSelect(placement.id);
     dragging.current = true;
     e.target.setPointerCapture(e.pointerId);
-    grabOffset.current = {dx: e.clientX - leftPx, dy: e.clientY - topPx};
+    // Record where inside the box the pointer grabbed, in the overlay's
+    // coordinate space, so the box tracks the cursor exactly (no jump).
+    const parent = e.currentTarget.parentElement;
+    const rect = parent ? parent.getBoundingClientRect() : {left: 0, top: 0};
+    grabOffset.current = {dx: e.clientX - rect.left - leftPx, dy: e.clientY - rect.top - topPx};
   };
 
   const onPointerMove = (e) => {
