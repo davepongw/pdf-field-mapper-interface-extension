@@ -1,0 +1,30 @@
+{
+  "name": "pdf-field-mapper-interface-extension",
+  "version": "1.0.0",
+  "description": "Airtable interface extension that maps record fields onto positions on a PDF template, with live preview and flattened-PDF download.",
+  "license": "MIT",
+  "private": false,
+  "keywords": [
+    "airtable",
+    "airtable-interface-extension",
+    "interface-extensions",
+    "pdf",
+    "pdf-template",
+    "pdfjs",
+    "pdf-lib"
+  ],
+  "scripts": {
+    "start": "block run",
+    "release": "block release"
+  },
+  "dependencies": {
+    "@airtable/blocks": "interface-alpha",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^4.7.76",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "overrides": {
+    "chokidar": "^4.0.0"
+  }
+}

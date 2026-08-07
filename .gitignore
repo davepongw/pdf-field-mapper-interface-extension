@@ -1,0 +1,7 @@
+/node_modules
+/.airtableblocksrc.json
+/build
+/.block
+.env
+.DS_Store
+*.log
