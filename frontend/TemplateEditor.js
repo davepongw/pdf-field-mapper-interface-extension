@@ -93,6 +93,24 @@ export function TemplateEditor({templatesTable, templateRecord, pdfField, mappin
     <div style={{display: 'flex', gap: 16, height: '100%', padding: 12, boxSizing: 'border-box'}}>
       {/* PDF stage */}
       <div style={{flex: '1 1 auto', minWidth: 0, overflow: 'auto'}}>
+        {!canWrite && (
+          <div
+            style={{
+              marginBottom: 8,
+              padding: '8px 10px',
+              borderRadius: 6,
+              background: 'rgba(255,186,5,0.15)',
+              border: `1px solid ${t.border}`,
+              color: t.text,
+              fontSize: 12,
+              lineHeight: 1.4,
+            }}
+          >
+            <b>Read-only:</b> this interface can’t save changes to the “{templatesTable.name}” table, so
+            placements you add or move here <b>won’t persist</b>. Author the mapping in the dashboard
+            extension (which has edit access), or give this interface edit access to that table.
+          </div>
+        )}
         <div style={{display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8}}>
           <Button disabled={page <= 0} onClick={() => setPage((p) => Math.max(0, p - 1))} title="Previous page">
             ‹
