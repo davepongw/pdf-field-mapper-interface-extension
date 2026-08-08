@@ -4,6 +4,12 @@ Map Airtable record fields onto positions on a PDF template, preview any record 
 
 Open source under the MIT license.
 
+## Demo
+
+![PDF Field Mapper — Design mode](docs/design-mode.png)
+
+Placing record fields onto a State of North Carolina customer-reference template in Design mode. A short screen recording is in [`docs/pdf-mapper-demo.mp4`](docs/pdf-mapper-demo.mp4).
+
 ## What it does
 
 - **Design mode** — pick a template, click a field from your records table to drop it on the PDF, drag it into place, and fine-tune font size, box width, alignment, and color. The layout saves as JSON to the template record.
