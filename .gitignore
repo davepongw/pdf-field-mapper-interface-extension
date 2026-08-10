@@ -5,3 +5,9 @@
 .env
 .DS_Store
 *.log
+.tmp/
+
+# stray working files that must not be published
+skill-*voice-tone*.json
+/PDF Mapper.mp4
+/Screenshot*.png
